@@ -1,16 +1,13 @@
 # Abdoul Aziz Dieng
 
-### Software Engineer & Founder of AADSec (Dieng Tech & Services)
-Dakar, Senegal (GMT) · Open to Remote & International Opportunities
+### Software & AppSec Engineer · Founder of AADSec · Open-Source Contributor
+Dakar, Senegal (UTC/GMT) · Open to Remote & International Opportunities
 
-I build useful software — from a Go constraint-satisfaction solver optimized 3,500×
-(36s → under 10ms) to **AADSec**, a local-first DevSecOps security scanner and verified
-remediation platform, and reproducible CI/CD infrastructures on AWS.
+I build high-reliability software — from **AADSec**, a local-first application security scanner and verified AI remediation workbench (Desktop App & CLI), to open-source security contributions, a Go constraint-satisfaction solver optimized >3,500× (36s → under 10ms), and production cloud infrastructures on AWS & GCP.
 
-My focus: algorithms, performance, debugging, and systems that are secure and
-deterministic by design.
+My focus: application security, algorithms, performance, and systems that are verifiable by design.
 
-🌐 **AADSec:** [aadsec.xyz](https://aadsec.xyz) — offline security audits & verified AI remediation without uploading your full source code · [View a real demo report](https://aadieng100.github.io/aadsec-public/examples/report-demo.html)
+🌐 **AADSec:** [www.aadsec.xyz](https://www.aadsec.xyz) — free offline security scans & verified AI fixes (pay only when an isolated re-scan confirms the bug is gone) · [Install in 1 line](https://www.aadsec.xyz/install) · [View sample HTML report](https://aadieng100.github.io/aadsec-public/examples/report-demo.html)
 
 ---
 
@@ -30,17 +27,17 @@ deterministic by design.
 
 ## Featured Projects
 
-### 01. AADSec — Local-First DevSecOps Scanner & Verified Remediation Agent (Founder)
+### 01. AADSec — Local-First Security Scanner & Verified AI Remediation (Founder)
 
-**Website:** [aadsec.xyz](https://aadsec.xyz) · **Repository:** [aadsec-public](https://github.com/aadieng100/aadsec-public)  
-**Focus:** Product Engineering, Defensive Security Tooling (Blue Team), Go CLI Design, Docker Isolation, Determinism
+**Website:** [www.aadsec.xyz](https://www.aadsec.xyz) · **Install & Docs:** [aadsec-public](https://github.com/aadieng100/aadsec-public)  
+**Focus:** Product Engineering, Defensive Security Tooling (Blue Team), Go Desktop & CLI Architecture, Docker Isolation
 
-A local-first DevSecOps platform combining a **free unlimited offline scanner (`aadsec`)** with a **paid verified remediation agent (`aadsec-agent`)** that patches vulnerabilities and proves nothing broke — without uploading full repositories.
+A local-first application security workbench (Desktop App **AADSec Local** + CLI `aadsec` / `aadsec-agent` for macOS, Linux, and Windows) combining **free unlimited offline scanning** with **verified AI remediation** where users only pay when an isolated re-scan proves the vulnerability is gone.
 
-- **Offline Isolated Detection (`aadsec scan`):** Orchestrates trusted open-source engines (Gitleaks, Trivy, Opengrep, gosec, Bandit, Checkov) inside a hardened ephemeral container (`--network none`, `--read-only`, `--cap-drop=ALL`) with read-only source mounts.
-- **Exploitability & Standalone Reporting:** Deduplicates findings by canonical CWE, enriches risks offline with **CISA KEV** and **FIRST EPSS** exploitability data (P0–P3), and outputs a self-contained dual-view HTML report (executive risk view & engineering remediation view).
-- **Verified AI Remediation (`aadsec-agent`):** Redacts secrets locally, requires explicit single-use administrator consent, validates structural patch edits via `git apply --check`, and runs a double isolated container re-scan to verify `NOT_DETECTED_AFTER_PATCH` with zero regressions before any atomic `apply` (with out-of-tree backup & `undo`).
-- **Supply-Chain Integrity:** Ships as zero-network-import Go binaries with SHA-256 verification, CycloneDX SBOM, and multi-architecture container runners — [live demo report](https://aadieng100.github.io/aadsec-public/examples/report-demo.html).
+- **Offline 6-Engine Detection (`aadsec scan`):** Orchestrates 6 open-source engines (**Gitleaks**, **Trivy**, **Opengrep** with 76 clean-room SAST rules, **gosec**, **Bandit**, and **Checkov**) inside an isolated `--network none --read-only` container with read-only source mounts.
+- **Exploitability Ranking & Executive Reporting:** Deduplicates findings across engines, ranks issues from Critical to Low using offline **CISA KEV** and **FIRST EPSS** exploitability scores, and exports standalone Light/Dark HTML, JSON, CSV, and Markdown reports.
+- **Zero-Cost Local Fixes & Verified AI Patches (`aadsec-agent`):** Fixes hardcoded secrets (Gitleaks) and 28 common code/IaC patterns locally in deterministic Go for **$0 (0 credits)**; for complex bugs, masks secrets locally, shows an explicit file preview before sending, blocks `#nosec` / `checkov:skip` bypasses (anti-Goodhart) and syntax errors, and runs an automatic isolated re-scan (`NOT DETECTED AFTER PATCH`) before you apply (with 1-click `Undo`).
+- **Benchmarked on 17 Open-Source Repositories:** Reproducibly tested across 17 major open-source projects (`ollama`, `n8n`, `langchain`, `open-webui`, `excalidraw`, etc.), generating **82 double-scan verified patches** — [view sample HTML report](https://aadieng100.github.io/aadsec-public/examples/report-demo.html).
 
 ---
 
@@ -109,22 +106,23 @@ A local-first CLI tool that detects Dockerfile and Terraform misconfigurations b
 
 ---
 
-## Additional Projects
+## Open-Source Contributions & Additional Projects
 
-- [KubeSecure-GitOps](https://github.com/aadieng100/KubeSecure-GitOps) — Security-hardened GitOps platform on AWS EKS with Helm, ArgoCD, and Terraform.
+- **[aquasecurity/trivy (PR #11248)](https://github.com/aquasecurity/trivy/pull/11248)** — Fixed a Rust/Cargo dependency-tree blind spot where direct dependencies declared without an explicit version were dropped during scanning (merged & thanked in [Trivy release notes #11789](https://github.com/aquasecurity/trivy/discussions/11789)).
+- [KubeSecure-GitOps](https://github.com/aadieng100/KubeSecure-GitOps) — Hardened GitOps platform on AWS EKS with Helm, ArgoCD, and Terraform.
 - [devsecops_project01](https://github.com/aadieng100/devsecops_project01) — Ephemeral AWS developer environments with Terraform, GitHub Actions, Prometheus, Grafana, and automated teardown.
-- [aadsec-demo-vulnerable](https://github.com/aadieng100/aadsec-demo-vulnerable) — Intentionally vulnerable demo app used to showcase AADSec audit reports (educational use only).
+- [aadsec-demo-vulnerable](https://github.com/aadieng100/aadsec-demo-vulnerable) — Intentionally vulnerable demo repository used to benchmark and showcase AADSec security reports (educational use only).
 
 ---
 
 ## Professional Background
 
-- Founder & Creator of AADSec (Dieng Tech & Services) — local-first DevSecOps security audits & verified remediation ([aadsec.xyz](https://aadsec.xyz))
-- Technical Co-Founder & Lead Engineer at KaartSanté — digital health platform, Java/Spring Boot backend on AWS
-- Software Engineering Program — Zone01 Dakar / 01Edu Framework (contract-based, project-driven, 50+ projects delivered)
-- B.Sc. Computer Engineering & Software Engineering — UNIVERSAT
-- Google Cybersecurity Professional Certificate
-- EF SET English C1 Advanced
+- **Founder & Creator of AADSec** (Dieng Tech & Services) — local-first security scanner & verified AI remediation workbench ([www.aadsec.xyz](https://www.aadsec.xyz))
+- **AI Technical Contributor – DevSecOps & Cloud Security** at Mercor (Remote, US) — designing and evaluating end-to-end DevSecOps, IaC security, and automated remediation workflows for frontier AI agents
+- **Technical Co-Founder & Lead Engineer** at KaartSanté — digital health platform, Java/Spring Boot backend on AWS
+- **Software Engineering Program** — Zone01 Dakar / 01Edu Framework (50+ projects delivered)
+- **B.Sc. Computer Engineering & Software Engineering** — UNIVERSAT
+- **Google Cybersecurity Professional Certificate** · **EF SET English C1 Advanced**
 
 ---
 
